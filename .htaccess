@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /StudentRecords/
+RewriteRule ^$ public/ [R=302,L]
+RewriteRule ^(?:app|\.git|\.env(?:\..*)?|school_db\.sql|StudentRecords\.gitignore\.before-submission-audit\.bak)(?:/|$) - [F,L,NC]
