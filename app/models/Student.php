@@ -19,6 +19,26 @@ final class Student extends Model
         return $statement->fetchAll();
     }
 
+
+public function statistics(): array
+{
+    $statement = $this->db->query(
+        "SELECT
+            COUNT(*) AS total_students,
+            SUM(CASE WHEN sex = 'Male' THEN 1 ELSE 0 END) AS male_students,
+            SUM(CASE WHEN sex = 'Female' THEN 1 ELSE 0 END) AS female_students,
+            SUM(CASE
+                WHEN created_at >= CURRENT_DATE()
+                AND created_at < CURRENT_DATE() + INTERVAL 1 DAY
+                THEN 1 ELSE 0
+            END) AS recent_records
+        FROM students"
+    );
+
+    return $statement->fetch();
+}
+
+
     public function all(string $search = ''): array
     {
         if ($search === '') {
