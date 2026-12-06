@@ -1,24 +1,26 @@
 # Student Records Management System
 
-A PHP MVC web application for managing student records. It provides a dashboard, searchable student directory, and validated create, edit, and delete workflows backed by MySQL or MariaDB.
+A PHP MVC web application for managing student records. It provides a dashboard, searchable student directory, and validated create, edit, and delete operations backed by MySQL or MariaDB.
 
 ## Features
 
-- Dashboard with the total number of students and recently added records.
+- Dashboard displaying total students, male students, female students, and recent records.
 - Student directory with search by first, middle, or last name.
 - Add, edit, and delete student records.
 - Server-side validation for required names, field lengths, sex, and valid, non-future birth dates.
-- CSRF protection for changes made through forms.
-- Prepared database queries, escaped output, and friendly handling of missing records and application errors.
+- CSRF protection for form submissions that modify records.
+- Prepared database queries and escaped output.
+- Friendly handling of missing records and application errors.
 - Responsive dark navy and gold interface.
 
 ## Technologies
 
-- PHP 8.1 or later
-- MySQL or MariaDB with PDO MySQL
+- PHP 8.3
+- MySQL or MariaDB
+- PDO for database connectivity
 - HTML5 and CSS3
-- Bootstrap 5.3 (loaded from a CDN)
-- Apache `mod_rewrite` and `.htaccess` support
+- Bootstrap 5.3
+- Apache with `mod_rewrite` and `.htaccess` support
 
 ## MVC Structure
 
@@ -55,65 +57,84 @@ StudentRecords/
 │   ├── .htaccess
 │   └── index.php
 ├── .gitignore
-├── .env
-└── .env.example
+├── .env.example
+└── README.md
 ```
 
-`public/index.php` is the front controller. `app/core/App.php` dispatches routes to controllers, controllers use the `Student` model for database operations, and views render the interface.
+`public/index.php` is the front controller. `app/core/App.php` handles application routes, controllers process requests, the `Student` model handles database operations, and views display the interface.
 
 ## XAMPP Setup
 
-1. Install XAMPP with PHP 8+ and MySQL or MariaDB.
-2. Place this project directly in `C:\xampp\htdocs\StudentRecords`.
-3. In the XAMPP Control Panel, start **Apache** and **MySQL**.
-4. Ensure Apache has `mod_rewrite` enabled and permits `.htaccess` overrides (`AllowOverride All`) for the project directory.
-5. Open the application at:
+1. Install XAMPP with PHP and MySQL or MariaDB.
+2. Place the project in `C:\xampp\htdocs\StudentRecords`.
+3. Open XAMPP Control Panel and start Apache and MySQL.
+4. Make sure Apache has `mod_rewrite` enabled and allows `.htaccess` overrides.
+5. Open the application:
 
    `http://localhost/StudentRecords/public/`
 
-Apache must be configured to honor the `.htaccess` file inside the `public` directory for clean application routes to work.
+Apache must honor the `.htaccess` file inside the `public` directory for clean routes to work.
 
 ## Database Setup
 
-The application expects a database named `student_records_db` and a `students` table with the schema in [`Database/school_db.sql`](Database/school_db.sql).
+The application uses a database named `student_records_db` and a `students` table.
 
-Database connection settings are read from a local `.env` file in the project root. This file is ignored by Git and must not be committed.
+The database schema is provided in `Database/school_db.sql`.
 
-For a fresh local setup, copy `.env.example` to `.env` and set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` to match your local MySQL or MariaDB account.
+Database connection settings are read from a local `.env` file in the project root.
 
-Example:
+For a fresh installation:
+
+1. Copy `.env.example` to `.env`.
+2. Configure `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS`.
+3. Open phpMyAdmin at `http://localhost/phpmyadmin/`.
+4. Select Import and import `Database/school_db.sql`.
+
+Example PowerShell command for creating the local environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-The password may be left blank when the local account has no password. Never put real passwords in `.env.example` or commit `.env`.
+Example local database settings:
 
-If the database and table already exist, leave them in place; **do not drop, recreate, or reset them**. For a fresh local installation, open phpMyAdmin at `http://localhost/phpmyadmin/`, select **Import**, and import `Database/school_db.sql`.
-
-The SQL uses `CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`; it does not drop existing tables.
-
-For command-line setup on a fresh installation, from **Command Prompt (CMD)** run:
-
-```cmd
-C:\xampp\mysql\bin\mysql.exe --user=YOUR_DB_USER --password < C:\xampp\htdocs\StudentRecords\Database\school_db.sql
+```dotenv
+DB_HOST=localhost
+DB_NAME=student_records_db
+DB_USER=root
+DB_PASS=
 ```
 
-Do not import or alter the database just to launch an installation where the required database and table already exist.
+The password can remain blank if your local MySQL account has no password.
+
+**Important:** Do not drop, recreate, or reset an existing database containing student records. The `.env` file contains local configuration and must never be committed to GitHub.
+
+The SQL script uses `CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`.
 
 ## Running the Application
 
 1. Start Apache and MySQL in XAMPP.
-2. Confirm `student_records_db` and its `students` table exist.
-3. Ensure the project-root `.env` contains your local database connection settings.
-4. Visit `http://localhost/StudentRecords/public/` and use **Student records** to search and manage entries.
-5. Bootstrap assets are served by jsDelivr, so an internet connection is needed to load Bootstrap from the CDN.
+2. Confirm that `student_records_db` and its `students` table exist.
+3. Confirm that the project-root `.env` file contains the correct database settings.
+4. Visit `http://localhost/StudentRecords/public/`.
+5. Open Student records to search, add, edit, and delete records.
+
+Bootstrap is loaded through a CDN, so an internet connection is required for the Bootstrap assets.
 
 ## Group Members
 
-Add your group members' names before submission:
+Add the names of all group members before submission.
 
 1. ______________________________
 2. ______________________________
 3. ______________________________
 4. ______________________________
+5. ______________________________
+
+## Project Information
+
+**Project:** Student Records Management System  
+**Architecture:** Model-View-Controller (MVC)  
+**Backend:** PHP  
+**Database:** MySQL  
+**Development Environment:** XAMPP
